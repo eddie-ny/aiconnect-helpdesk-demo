@@ -2,7 +2,7 @@
 
 A static help desk page where visitors describe an IT problem and get the steps from the help desk's own articles. The chat is [AI Connect](https://github.com/tensorpass/aiconnect)'s `<aiconnect-chat>` Web Component, and each answer runs on the visitor's own AI account (ChatGPT, Claude, Gemini or OpenRouter through AI Wallet), so the help desk pays nothing per answer and holds no provider key.
 
-**Live page:** https://YOUR-USERNAME.github.io/aiconnect-helpdesk-demo/
+**Live page:** https://eddie-ny.github.io/aiconnect-helpdesk-demo/
 
 ## Why I built it
 
