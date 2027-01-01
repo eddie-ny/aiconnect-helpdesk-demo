@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+  An IT help desk page with no build step and no server. One script tag from jsDelivr defines <aiconnect-chat>,
+  and kb.js gives the chat two read-only tools over the help desk's articles. The visitor's own AI account
+  answers, through AI Wallet or a sign in from the chat, so the help desk pays nothing per answer.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IT Help Desk assistant, built with AI Connect</title>
+    <script type="module">
+      import { tools } from './kb.js';
+      // The element takes the property over when its script defines it, so setting it first is fine.
+      document.querySelector('aiconnect-chat').tools = tools;
+    </script>
+    <!-- Add data-site-key="tpk_..." to this tag once you have a site key for your github.io domain. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+    <style>
+      body {
+        margin: 0;
+        background: var(--aic-ground);
+        color: var(--aic-ink);
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        display: grid;
+        gap: 20px;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 40px);
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--aic-muted);
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      aiconnect-chat {
+        --aic-inline-height: 620px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>IT Help Desk</h1>
+      <p>
+        Describe your problem and the assistant answers from this help desk's articles: passwords, account lockouts,
+        MFA, Wi-Fi, VPN, email on a phone, phishing and slow computers. It runs on your own AI account, and it will
+        never ask for your password.
+      </p>
+      <aiconnect-chat variant="inline" heading="Help desk assistant" credit
+        system="You are an IT help desk assistant. Search the help desk articles before every answer and give the steps from the article that fits, in a short numbered list. If no article fits, say so and suggest contacting the help desk with the exact error message. Never ask for a password or an MFA code. Answer in the visitor's language."
+        suggestions='["I am locked out of my account", "I got a new phone and lost my authenticator", "I think I clicked a phishing link"]'
+        tool-labels='{"search_articles": "Searching the help desk articles", "get_article": "Reading the article"}'></aiconnect-chat>
+    </main>
+  </body>
+</html>
